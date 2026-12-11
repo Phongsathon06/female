@@ -16,10 +16,10 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
   onTogglePeriodToday,
   onOpenCalendarEdit,
 }) => {
-  const size = 268;
+  const size = 264;
   const cx = size / 2;
   const cy = size / 2;
-  const radius = 108;
+  const radius = 106;
   const strokeWidth = 15;
   const circumference = 2 * Math.PI * radius;
 
@@ -51,21 +51,21 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
 
   const phaseAccent =
     overview.phase === 'menstrual'
-      ? '#E84A69'
+      ? '#E05A7A'
       : overview.phase === 'ovulation'
-        ? '#128C7E'
+        ? '#2B8A7E'
         : overview.phase === 'late'
-          ? '#B45309'
-          : '#8B5E83';
+          ? '#B86E28'
+          : '#8A6588';
 
   const centerBg =
     overview.phase === 'menstrual'
-      ? 'from-[#FFF1F4] to-white'
+      ? 'from-[#FFF1F4] to-[#FFFCFD]'
       : overview.phase === 'ovulation'
-        ? 'from-[#ECFDF8] to-white'
+        ? 'from-[#EEFBF8] to-[#FFFCFD]'
         : overview.phase === 'late'
-          ? 'from-[#FFFBEB] to-white'
-          : 'from-[#FAF4F7] to-white';
+          ? 'from-[#FFF9EE] to-[#FFFCFD]'
+          : 'from-[#F9F2F7] to-[#FFFCFD]';
 
   return (
     <div className="flex flex-col items-center">
@@ -82,7 +82,7 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
             cy={cy}
             r={radius}
             fill="none"
-            stroke="#EFE8E7"
+            stroke="#F4EAED"
             strokeWidth={strokeWidth}
           />
 
@@ -92,7 +92,7 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
               cy={cy}
               r={radius}
               fill="none"
-              stroke="#E84A69"
+              stroke="#E05A7A"
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               strokeDasharray={`${arcLengthForDays(periodDaysCount)} ${circumference}`}
@@ -107,8 +107,8 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
               cy={cy}
               r={radius}
               fill="none"
-              stroke="#128C7E"
-              strokeOpacity={0.35}
+              stroke="#2B8A7E"
+              strokeOpacity={0.34}
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               strokeDasharray={`${arcLengthForDays(fertileEndIdx - fertileStartIdx + 1)} ${circumference}`}
@@ -122,7 +122,7 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
               cx={ovuX}
               cy={ovuY}
               r={5.5}
-              fill="#0D7366"
+              fill="#2B8A7E"
               stroke="#FFFFFF"
               strokeWidth={2}
             />
@@ -141,7 +141,7 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
         </svg>
 
         <div
-          className={`absolute inset-[34px] flex flex-col items-center justify-center rounded-full border border-[#EFE8E7] bg-gradient-to-b ${centerBg} px-4 text-center`}
+          className={`absolute inset-[34px] flex flex-col items-center justify-center rounded-full border border-[#F2E8EB] bg-gradient-to-b ${centerBg} px-4 text-center`}
         >
           <span
             className="text-xs font-semibold tracking-tight"
@@ -152,19 +152,36 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
               : overview.phaseSubtitle}
           </span>
 
-          <div className="mt-1.5 text-2xl font-extrabold leading-tight tracking-tight text-[#231B20] tabular-nums">
+          <div className="mt-1.5 text-2xl font-extrabold leading-tight tracking-tight text-[#3A2933] tabular-nums">
             {overview.phase === 'uninitialized'
               ? 'รอบเดือน'
               : overview.phaseTitle}
           </div>
 
           {currentDay !== null && overview.phase !== 'menstrual' && (
-            <span className="mt-1.5 text-xs text-[#6E5F66] tabular-nums">
+            <span className="mt-1.5 text-xs text-[#7C6570] tabular-nums">
               วันที่ {currentDay} ของรอบ
             </span>
           )}
         </div>
       </div>
+
+      {overview.phase !== 'uninitialized' && (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium text-[#7C6570]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#E05A7A]" />
+            ประจำเดือน
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#2B8A7E]/45" />
+            ช่วงไข่ตก
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#2B8A7E]" />
+            วันไข่ตก
+          </span>
+        </div>
+      )}
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
         <button
@@ -172,8 +189,8 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
           onClick={onTogglePeriodToday}
           className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
             isSelectedPeriod
-              ? 'border border-[#E84A69] bg-[#FFF0F3] text-[#B91C47] hover:bg-[#FFE4EA]'
-              : 'bg-[#E84A69] text-white shadow-sm hover:bg-[#D43558]'
+              ? 'border border-[#E05A7A] bg-[#FFF1F4] text-[#A82A4B] hover:bg-[#FFE4EB]'
+              : 'bg-[#E05A7A] text-white shadow-xs hover:bg-[#CE4969]'
           }`}
         >
           <Droplets className="h-4 w-4 shrink-0" />
@@ -183,9 +200,9 @@ export const CycleWheel: React.FC<CycleWheelProps> = ({
         <button
           type="button"
           onClick={onOpenCalendarEdit}
-          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#E6DCD9] bg-white px-4 py-2.5 text-sm font-medium text-[#231B20] transition-colors hover:bg-[#F5F0EE] whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#EFE2E6] bg-[#FAF3F5] px-4 py-2.5 text-sm font-medium text-[#5F3F58] transition-colors hover:bg-[#F5E9ED] whitespace-nowrap shrink-0"
         >
-          <CalendarCheck className="h-4 w-4 text-[#6E5F66] shrink-0" />
+          <CalendarCheck className="h-4 w-4 text-[#8A6588] shrink-0" />
           <span>เลือกหลายวัน</span>
         </button>
       </div>

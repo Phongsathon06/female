@@ -51,7 +51,7 @@ function getFriendlyApiError(res: Response, fallbackMsg: string, serverMsg?: unk
     return serverMsg;
   }
   if (res.status === 404 || res.status === 405) {
-    return 'หน้านี้รันบนเว็บสถิต (ไม่มีเซิร์ฟเวอร์ AI) — ปฏิทินและบันทึกอาการใช้ได้ปกติ หากต้องการใช้ AI ให้เปิดผ่านเซิร์ฟเวอร์ Node/Cloud Run';
+    return 'โหมดนี้ยังไม่มีเซิร์ฟเวอร์ AI (ใช้ปฏิทินและบันทึกอาการได้ปกติ หากต้องการใช้ AI ให้เปิดผ่านลิงก์ Cloud Run หรือเซิร์ฟเวอร์ Node)';
   }
   return fallbackMsg;
 }
@@ -229,17 +229,17 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
       {/* Left: Gemini Analysis & Check-in */}
       <div className="space-y-5 lg:col-span-5">
-        <div className="rounded-3xl border border-[#EDE7E5] bg-white p-5">
+        <div className="rounded-3xl border border-[#F1E6E9] bg-white p-5 shadow-[0_2px_16px_-6px_rgba(120,65,85,0.06)]">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-[#231B20]">วิเคราะห์รอบเดือน</h2>
-              <p className="text-xs text-[#6E5F66]">Gemini AI</p>
+              <h2 className="text-base font-bold text-[#3A2933]">วิเคราะห์รอบเดือน</h2>
+              <p className="text-xs text-[#7C6570]">Gemini AI</p>
             </div>
             <button
               type="button"
               onClick={handleAnalyzeCycle}
               disabled={isAnalyzing}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-[#E84A69] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D43558] disabled:opacity-60 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-[#E05A7A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#CE4969] disabled:opacity-60 whitespace-nowrap shrink-0"
             >
               {isAnalyzing ? (
                 <>
@@ -256,30 +256,30 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
           </div>
 
           {analysisError && (
-            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[#F3D5DC] bg-[#FFF5F7] p-3 text-xs text-[#9F1239]">
+            <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[#F6C8D3] bg-[#FFF4F6] p-3 text-xs text-[#A82A4B]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{analysisError}</span>
             </div>
           )}
 
           {lastAnalysis && (
-            <div className="mt-4 space-y-3.5 border-t border-[#EFE8E7] pt-4">
+            <div className="mt-4 space-y-3.5 border-t border-[#F2E8EB] pt-4">
               <div>
-                <div className="text-xs font-semibold text-[#E84A69]">
+                <div className="text-xs font-semibold text-[#E05A7A]">
                   {lastAnalysis.regularityStatus}
                 </div>
-                <h3 className="mt-1 text-sm font-bold text-[#231B20]">
+                <h3 className="mt-1 text-sm font-bold text-[#3A2933]">
                   {lastAnalysis.headline}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#6E5F66]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#7C6570]">
                   {lastAnalysis.phaseInsight}
                 </p>
               </div>
 
               {lastAnalysis.symptomPatterns?.length > 0 && (
-                <div className="rounded-2xl bg-[#FAF8F7] p-3.5">
-                  <div className="text-xs font-bold text-[#231B20]">อาการที่พบ</div>
-                  <ul className="mt-1.5 space-y-1 text-xs text-[#6E5F66]">
+                <div className="rounded-2xl bg-[#FAF3F5] p-3.5">
+                  <div className="text-xs font-bold text-[#3A2933]">อาการที่พบ</div>
+                  <ul className="mt-1.5 space-y-1 text-xs text-[#7C6570]">
                     {lastAnalysis.symptomPatterns.map((item, idx) => (
                       <li key={idx}>• {item}</li>
                     ))}
@@ -288,9 +288,9 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
               )}
 
               {lastAnalysis.selfCareTips?.length > 0 && (
-                <div className="rounded-2xl bg-[#ECFDF8] p-3.5">
-                  <div className="text-xs font-bold text-[#0D7366]">การดูแลตัวเอง</div>
-                  <ul className="mt-1.5 space-y-1 text-xs text-[#145349]">
+                <div className="rounded-2xl bg-[#EEFBF8] p-3.5">
+                  <div className="text-xs font-bold text-[#1A6D62]">การดูแลตัวเอง</div>
+                  <ul className="mt-1.5 space-y-1 text-xs text-[#225850]">
                     {lastAnalysis.selfCareTips.map((tip, idx) => (
                       <li key={idx}>• {tip}</li>
                     ))}
@@ -298,8 +298,8 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
                 </div>
               )}
 
-              <div className="flex items-start gap-2 text-[11px] text-[#6E5F66]">
-                <Stethoscope className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B5E83]" />
+              <div className="flex items-start gap-2 text-[11px] text-[#7C6570]">
+                <Stethoscope className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A6588]" />
                 <span>
                   {lastAnalysis.doctorNote} · {formatThaiDate(lastAnalysis.generatedAt.slice(0, 10), true)}
                 </span>
@@ -308,27 +308,27 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
           )}
         </div>
 
-        <div className="rounded-3xl border border-[#EDE7E5] bg-white p-5">
+        <div className="rounded-3xl border border-[#F1E6E9] bg-white p-5 shadow-[0_2px_16px_-6px_rgba(120,65,85,0.06)]">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F8F2F7] text-[#8B5E83]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F8F2F7] text-[#8A6588]">
                 <MessageCircleQuestion className="h-4 w-4" />
               </div>
-              <h3 className="text-sm font-bold text-[#231B20]">ให้ AI ถามเช็คอาการ</h3>
+              <h3 className="text-sm font-bold text-[#3A2933]">ให้ AI ถามเช็คอาการ</h3>
             </div>
             <button
               type="button"
               onClick={handleGenerateCheckin}
               disabled={isCheckingIn}
-              className="min-h-[40px] rounded-xl border border-[#E6DCD9] bg-[#FAF8F7] px-3 py-1.5 text-xs font-semibold text-[#231B20] hover:bg-[#F2ECEA] disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="min-h-[40px] rounded-xl border border-[#EFE2E6] bg-[#FAF3F5] px-3 py-1.5 text-xs font-semibold text-[#5F3F58] hover:bg-[#F5E9ED] disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               {isCheckingIn ? 'กำลังสร้าง...' : checkin ? 'ถามใหม่' : 'สร้างคำถาม'}
             </button>
           </div>
 
           {checkin && (
-            <div className="mt-3.5 space-y-2.5 border-t border-[#EFE8E7] pt-3">
-              <p className="text-xs font-medium leading-relaxed text-[#231B20]">
+            <div className="mt-3.5 space-y-2.5 border-t border-[#F2E8EB] pt-3">
+              <p className="text-xs font-medium leading-relaxed text-[#3A2933]">
                 {checkin.question}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -341,7 +341,7 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
                       sendMessage(`${checkin.question} — ${reply}`);
                       setCheckin(null);
                     }}
-                    className="min-h-[38px] rounded-xl border border-[#E6DCD9] bg-[#FAF8F7] px-3 py-1.5 text-xs font-medium text-[#231B20] hover:border-[#E84A69] hover:bg-[#FFF5F7]"
+                    className="min-h-[38px] rounded-xl border border-[#EFE2E6] bg-[#FAF3F5] px-3 py-1.5 text-xs font-medium text-[#3A2933] hover:border-[#E05A7A] hover:bg-[#FFF1F4]"
                   >
                     {reply}
                   </button>
@@ -353,20 +353,20 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
       </div>
 
       {/* Right: Gemini Chat */}
-      <div className="flex h-[540px] flex-col rounded-3xl border border-[#EDE7E5] bg-white lg:col-span-7">
-        <div className="flex items-center justify-between border-b border-[#EFE8E7] px-5 py-3.5">
+      <div className="flex h-[540px] flex-col rounded-3xl border border-[#F1E6E9] bg-white shadow-[0_2px_16px_-6px_rgba(120,65,85,0.06)] lg:col-span-7">
+        <div className="flex items-center justify-between border-b border-[#F2E8EB] px-5 py-3.5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF0F3] text-[#E84A69]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF1F4] text-[#E05A7A]">
               <Bot className="h-4 w-4" />
             </div>
-            <h2 className="text-sm font-bold text-[#231B20]">ถาม-ตอบ Gemini AI</h2>
+            <h2 className="text-sm font-bold text-[#3A2933]">ถาม-ตอบ Gemini AI</h2>
           </div>
           {chatHistory.length > 0 && (
             <button
               type="button"
               onClick={onClearChat}
               aria-label="ล้างแชท"
-              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#6E5F66] hover:bg-[#FAF8F7] hover:text-[#B91C47]"
+              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#7C6570] hover:bg-[#FAF3F5] hover:text-[#A82A4B]"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -381,7 +381,7 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
                   key={q}
                   type="button"
                   onClick={() => sendMessage(q)}
-                  className="min-h-[40px] rounded-2xl border border-[#E6DCD9] bg-[#FAF8F7] px-3.5 py-2 text-left text-xs font-medium text-[#231B20] transition-colors hover:border-[#E84A69] hover:bg-[#FFF5F7]"
+                  className="min-h-[40px] rounded-2xl border border-[#EFE2E6] bg-[#FAF3F5] px-3.5 py-2 text-left text-xs font-medium text-[#3A2933] transition-colors hover:border-[#E05A7A] hover:bg-[#FFF1F4]"
                 >
                   {q}
                 </button>
@@ -397,8 +397,8 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
                   <div
                     className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${
                       msg.role === 'user'
-                        ? 'bg-[#231B20] text-white'
-                        : 'border border-[#EFE8E7] bg-[#FAF8F7] text-[#231B20]'
+                        ? 'bg-[#5F3F58] text-white'
+                        : 'border border-[#F2E8EB] bg-[#FAF3F5] text-[#3A2933]'
                     }`}
                   >
                     {msg.content}
@@ -408,7 +408,7 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
 
               {streamingReply && (
                 <div className="flex justify-start">
-                  <div className="max-w-[85%] rounded-2xl border border-[#EFE8E7] bg-[#FAF8F7] px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap text-[#231B20]">
+                  <div className="max-w-[85%] rounded-2xl border border-[#F2E8EB] bg-[#FAF3F5] px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap text-[#3A2933]">
                     {streamingReply}
                   </div>
                 </div>
@@ -418,15 +418,15 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
 
           {isSending && !streamingReply && (
             <div className="flex justify-start">
-              <div className="inline-flex items-center gap-2 rounded-2xl border border-[#EFE8E7] bg-[#FAF8F7] px-4 py-2.5 text-xs text-[#6E5F66]">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E84A69]" />
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-[#F2E8EB] bg-[#FAF3F5] px-4 py-2.5 text-xs text-[#7C6570]">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#E05A7A]" />
                 <span>กำลังตอบ...</span>
               </div>
             </div>
           )}
 
           {chatError && (
-            <div className="flex items-start gap-2 rounded-2xl border border-[#F3D5DC] bg-[#FFF5F7] p-3 text-xs text-[#9F1239]">
+            <div className="flex items-start gap-2 rounded-2xl border border-[#F6C8D3] bg-[#FFF4F6] p-3 text-xs text-[#A82A4B]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{chatError}</span>
             </div>
@@ -440,20 +440,20 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
             e.preventDefault();
             sendMessage(input);
           }}
-          className="flex items-center gap-2 border-t border-[#EFE8E7] p-3.5"
+          className="flex items-center gap-2 border-t border-[#F2E8EB] p-3.5"
         >
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="พิมพ์คำถาม..."
-            className="min-h-[44px] flex-1 rounded-2xl border border-[#E6DCD9] bg-[#FAF8F7] px-4 text-sm text-[#231B20] placeholder:text-[#9A8B92] focus:border-[#E84A69] focus:bg-white focus:outline-none"
+            className="min-h-[44px] flex-1 rounded-2xl border border-[#EFE2E6] bg-[#FAF3F5] px-4 text-sm text-[#3A2933] placeholder:text-[#B29BA6] focus:border-[#E05A7A] focus:bg-white focus:outline-none"
           />
           <button
             type="submit"
             disabled={!input.trim() || isSending}
             aria-label="ส่งข้อความ"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-2xl bg-[#E84A69] px-4 text-white transition-colors hover:bg-[#D43558] disabled:opacity-50"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-2xl bg-[#E05A7A] px-4 text-white transition-colors hover:bg-[#CE4969] disabled:opacity-50"
           >
             <Send className="h-4 w-4" />
           </button>

@@ -125,19 +125,19 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-xs sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#3A2933]/35 backdrop-blur-xs sm:items-center sm:p-4">
       <div className="flex max-h-[90dvh] w-full max-w-lg flex-col rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
-        <div className="shrink-0 border-b border-[#EFE8E7] px-5 pt-3 pb-3.5">
-          <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#DFD6D4] sm:hidden" />
+        <div className="shrink-0 border-b border-[#F2E8EB] px-5 pt-3 pb-3.5">
+          <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-[#E9DCE1] sm:hidden" />
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-base font-bold text-[#231B20] tabular-nums">
+            <h2 className="text-base font-bold text-[#3A2933] tabular-nums">
               {formatThaiDate(dateKey, false)}
             </h2>
             <button
               type="button"
               onClick={onClose}
               aria-label="ปิด"
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#6E5F66] hover:bg-[#F5F0EE]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[#7C6570] hover:bg-[#FAF3F5]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -148,18 +148,18 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
           <section>
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF0F3] text-[#E84A69]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF1F4] text-[#E05A7A]">
                   <Droplets className="h-4 w-4" />
                 </div>
-                <span className="text-sm font-semibold text-[#231B20]">ประจำเดือน</span>
+                <span className="text-sm font-semibold text-[#3A2933]">ประจำเดือน</span>
               </div>
               <button
                 type="button"
                 onClick={handleTogglePeriod}
                 className={`min-h-[44px] rounded-xl px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   periodChecked
-                    ? 'bg-[#E84A69] text-white'
-                    : 'border border-[#E6DCD9] bg-[#FAF8F7] text-[#231B20] hover:bg-[#F2ECEA]'
+                    ? 'bg-[#E05A7A] text-white'
+                    : 'border border-[#EFE2E6] bg-[#FAF3F5] text-[#3A2933] hover:bg-[#F5E9ED]'
                 }`}
               >
                 {periodChecked ? 'มีประจำเดือน' : 'ไม่มี'}
@@ -175,8 +175,8 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
                     onClick={() => setFlow(opt.value)}
                     className={`min-h-[44px] rounded-xl border px-2 py-2 text-xs font-medium transition-colors ${
                       flow === opt.value
-                        ? 'border-[#E84A69] bg-[#FFF0F3] text-[#B91C47]'
-                        : 'border-[#EDE7E5] bg-white text-[#6E5F66] hover:bg-[#FAF8F7]'
+                        ? 'border-[#E05A7A] bg-[#FFF1F4] text-[#A82A4B]'
+                        : 'border-[#F1E6E9] bg-white text-[#7C6570] hover:bg-[#FAF3F5]'
                     }`}
                   >
                     {opt.label}
@@ -187,7 +187,7 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
           </section>
 
           <section>
-            <h3 className="mb-2.5 text-sm font-semibold text-[#231B20]">อาการ</h3>
+            <h3 className="mb-2.5 text-sm font-semibold text-[#3A2933]">อาการ</h3>
             <div className="flex flex-wrap gap-2">
               {SYMPTOM_OPTIONS.map((item) => {
                 const active = symptoms.includes(item);
@@ -198,8 +198,8 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
                     onClick={() => toggleItem(symptoms, setSymptoms, item)}
                     className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#231B20] bg-[#231B20] text-white'
-                        : 'border-[#E6DCD9] bg-[#FAF8F7] text-[#231B20] hover:bg-[#F2ECEA]'
+                        ? 'border-[#E05A7A] bg-[#FFF1F4] text-[#A82A4B]'
+                        : 'border-[#EFE2E6] bg-[#FAF3F5] text-[#3A2933] hover:bg-[#F5E9ED]'
                     }`}
                   >
                     {item}
@@ -210,7 +210,7 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
           </section>
 
           <section>
-            <h3 className="mb-2.5 text-sm font-semibold text-[#231B20]">อารมณ์</h3>
+            <h3 className="mb-2.5 text-sm font-semibold text-[#3A2933]">อารมณ์</h3>
             <div className="flex flex-wrap gap-2">
               {MOOD_OPTIONS.map((item) => {
                 const active = moods.includes(item);
@@ -221,8 +221,8 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
                     onClick={() => toggleItem(moods, setMoods, item)}
                     className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#8B5E83] bg-[#8B5E83] text-white'
-                        : 'border-[#E6DCD9] bg-[#FAF8F7] text-[#231B20] hover:bg-[#F2ECEA]'
+                        ? 'border-[#8A6588] bg-[#F8F2F7] text-[#5F3F58]'
+                        : 'border-[#EFE2E6] bg-[#FAF3F5] text-[#3A2933] hover:bg-[#F5E9ED]'
                     }`}
                   >
                     {item}
@@ -233,7 +233,7 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
           </section>
 
           <section>
-            <h3 className="mb-2.5 text-sm font-semibold text-[#231B20]">ตกขาว</h3>
+            <h3 className="mb-2.5 text-sm font-semibold text-[#3A2933]">ตกขาว</h3>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {DISCHARGE_OPTIONS.map((item) => {
                 const active = discharge === item;
@@ -244,8 +244,8 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
                     onClick={() => setDischarge(active ? '' : item)}
                     className={`min-h-[42px] rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#128C7E] bg-[#ECFDF8] text-[#0D7366]'
-                        : 'border-[#E6DCD9] bg-[#FAF8F7] text-[#6E5F66] hover:bg-[#F2ECEA]'
+                        ? 'border-[#2B8A7E] bg-[#EEFBF8] text-[#1A6D62]'
+                        : 'border-[#EFE2E6] bg-[#FAF3F5] text-[#7C6570] hover:bg-[#F5E9ED]'
                     }`}
                   >
                     {item}
@@ -257,7 +257,7 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
 
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <h3 className="mb-2 text-sm font-semibold text-[#231B20]">เพศสัมพันธ์</h3>
+              <h3 className="mb-2 text-sm font-semibold text-[#3A2933]">เพศสัมพันธ์</h3>
               <div className="grid grid-cols-3 gap-1.5">
                 {INTIMACY_OPTIONS.map((opt) => (
                   <button
@@ -266,8 +266,8 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
                     onClick={() => setIntimacy(opt.value)}
                     className={`min-h-[42px] rounded-xl border px-2 py-2 text-xs font-medium transition-colors ${
                       intimacy === opt.value
-                        ? 'border-[#231B20] bg-[#231B20] text-white'
-                        : 'border-[#E6DCD9] bg-[#FAF8F7] text-[#6E5F66]'
+                        ? 'border-[#8A6588] bg-[#5F3F58] text-white'
+                        : 'border-[#EFE2E6] bg-[#FAF3F5] text-[#7C6570]'
                     }`}
                   >
                     {opt.label}
@@ -277,24 +277,24 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
             </div>
 
             <div>
-              <h3 className="mb-2 text-sm font-semibold text-[#231B20]">ดื่มน้ำ</h3>
-              <div className="flex min-h-[42px] items-center justify-between rounded-xl border border-[#E6DCD9] bg-[#FAF8F7] px-3">
+              <h3 className="mb-2 text-sm font-semibold text-[#3A2933]">ดื่มน้ำ</h3>
+              <div className="flex min-h-[42px] items-center justify-between rounded-xl border border-[#EFE2E6] bg-[#FAF3F5] px-3">
                 <button
                   type="button"
                   onClick={() => setWaterGlasses(Math.max(0, waterGlasses - 1))}
                   aria-label="ลด"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6DCD9] bg-white text-[#231B20]"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EFE2E6] bg-white text-[#3A2933]"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
-                <span className="text-sm font-bold text-[#231B20] tabular-nums">
+                <span className="text-sm font-bold text-[#3A2933] tabular-nums">
                   {waterGlasses} แก้ว
                 </span>
                 <button
                   type="button"
                   onClick={() => setWaterGlasses(Math.min(16, waterGlasses + 1))}
                   aria-label="เพิ่ม"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E6DCD9] bg-white text-[#231B20]"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EFE2E6] bg-white text-[#3A2933]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -303,7 +303,7 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
           </section>
 
           <section>
-            <label htmlFor="day-notes" className="mb-2 block text-sm font-semibold text-[#231B20]">
+            <label htmlFor="day-notes" className="mb-2 block text-sm font-semibold text-[#3A2933]">
               โน้ต
             </label>
             <textarea
@@ -312,12 +312,12 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="บันทึกเพิ่มเติม..."
-              className="w-full rounded-2xl border border-[#E6DCD9] bg-[#FAF8F7] px-3.5 py-2.5 text-sm text-[#231B20] placeholder:text-[#9A8B92] focus:border-[#E84A69] focus:bg-white focus:outline-none"
+              className="w-full rounded-2xl border border-[#EFE2E6] bg-[#FAF3F5] px-3.5 py-2.5 text-sm text-[#3A2933] placeholder:text-[#B29BA6] focus:border-[#E05A7A] focus:bg-white focus:outline-none"
             />
           </section>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2.5 border-t border-[#EFE8E7] px-5 py-4 pb-safe">
+        <div className="flex shrink-0 items-center gap-2.5 border-t border-[#F2E8EB] px-5 py-4 pb-safe">
           {(existingLog || isPeriodDay) && (
             <button
               type="button"
@@ -326,7 +326,7 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
                 onClose();
               }}
               aria-label="ลบ"
-              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-2xl border border-[#F3D5DC] bg-[#FFF5F7] text-[#B91C47] hover:bg-[#FFE4EA]"
+              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-2xl border border-[#F6C8D3] bg-[#FFF1F4] text-[#A82A4B] hover:bg-[#FFE4EB]"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -334,7 +334,7 @@ export const DayLogSheet: React.FC<DayLogSheetProps> = ({
           <button
             type="button"
             onClick={handleSave}
-            className="min-h-[48px] flex-1 rounded-2xl bg-[#E84A69] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D43558]"
+            className="min-h-[48px] flex-1 rounded-2xl bg-[#E05A7A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#CE4969]"
           >
             บันทึก
           </button>

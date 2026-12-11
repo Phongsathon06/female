@@ -194,16 +194,16 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-dvh bg-[#FAF8F7] text-[#231B20]">
+    <div className="min-h-dvh bg-[#FDF9FA] text-[#3A2933]">
       <OfflineIndicator />
 
       {/* Desktop Top Navigation Bar */}
-      <header className="sticky top-0 z-30 hidden border-b border-[#EDE7E5] bg-white/90 backdrop-blur-md md:block">
+      <header className="sticky top-0 z-30 hidden border-b border-[#F2E8EB] bg-[#FFFCFD]/90 backdrop-blur-md md:block">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
           <button
             type="button"
             onClick={() => setActiveTab('today')}
-            className="text-xl font-extrabold tracking-tight text-[#231B20] whitespace-nowrap shrink-0"
+            className="text-xl font-extrabold tracking-tight text-[#A82A4B] whitespace-nowrap shrink-0"
           >
             FlowCal
           </button>
@@ -218,13 +218,13 @@ export default function App() {
                   onClick={() => setActiveTab(item.id)}
                   className={`relative py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'text-[#E84A69]'
-                      : 'text-[#6E5F66] hover:text-[#231B20]'
+                      ? 'text-[#E05A7A]'
+                      : 'text-[#7C6570] hover:text-[#3A2933]'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-[#E84A69]" />
+                    <span className="absolute right-0 bottom-0 left-0 h-0.5 rounded-full bg-[#E05A7A]" />
                   )}
                 </button>
               );
@@ -235,7 +235,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setLogSheetDateKey(selectedDateKey)}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#E84A69] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D43558] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#E05A7A] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#CE4969] whitespace-nowrap shrink-0"
             >
               <Plus className="h-4 w-4" />
               <span>บันทึกอาการ</span>
@@ -245,11 +245,11 @@ export default function App() {
       </header>
 
       {/* Mobile Top App Bar */}
-      <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-[#EDE7E5] bg-white/90 px-4 backdrop-blur-md md:hidden pt-safe">
+      <header className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-[#F2E8EB] bg-[#FFFCFD]/90 px-4 backdrop-blur-md md:hidden pt-safe">
         <button
           type="button"
           onClick={() => setActiveTab('today')}
-          className="text-base font-extrabold tracking-tight text-[#231B20] whitespace-nowrap shrink-0"
+          className="text-base font-extrabold tracking-tight text-[#A82A4B] whitespace-nowrap shrink-0"
         >
           FlowCal
         </button>
@@ -260,7 +260,7 @@ export default function App() {
             type="button"
             onClick={() => setLogSheetDateKey(selectedDateKey)}
             aria-label="บันทึกอาการ"
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#231B20] px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-xl bg-[#E05A7A] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#CE4969] whitespace-nowrap shrink-0"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>บันทึก</span>
@@ -270,14 +270,14 @@ export default function App() {
 
       <main className="mx-auto max-w-6xl px-4 pt-5 pb-24 sm:px-6 md:pt-8 md:pb-12">
         {state.periodDays.length === 0 && !state.settings.onboardingDone && activeTab === 'today' && (
-          <div className="mb-6 flex items-center justify-between gap-4 rounded-3xl border border-[#F8B4C2] bg-[#FFF5F7] px-5 py-3.5">
-            <span className="text-xs font-bold text-[#9F1239]">
+          <div className="mb-6 flex items-center justify-between gap-4 rounded-3xl border border-[#F6C8D3] bg-[#FFF4F6] px-5 py-3.5">
+            <span className="text-xs font-semibold text-[#A82A4B]">
               ตั้งค่าวันมีประจำเดือนล่าสุด
             </span>
             <button
               type="button"
               onClick={() => setShowOnboarding(true)}
-              className="min-h-[40px] rounded-xl bg-[#E84A69] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#D43558] whitespace-nowrap shrink-0"
+              className="min-h-[40px] rounded-xl bg-[#E05A7A] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#CE4969] whitespace-nowrap shrink-0"
             >
               ตั้งค่า
             </button>
@@ -353,7 +353,7 @@ export default function App() {
       {/* Mobile Fixed Bottom Navigation Bar */}
       <nav
         aria-label="เมนูหลัก"
-        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#EDE7E5] bg-white/95 backdrop-blur-md md:hidden pb-safe"
+        className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#F2E8EB] bg-[#FFFCFD]/95 backdrop-blur-md md:hidden pb-safe"
       >
         <div className="grid h-[60px] grid-cols-4 items-center">
           {navItems.map((item) => {
@@ -365,7 +365,7 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`flex min-h-[44px] flex-col items-center justify-center transition-colors ${
-                  active ? 'text-[#E84A69]' : 'text-[#6E5F66]'
+                  active ? 'text-[#E05A7A]' : 'text-[#7C6570]'
                 }`}
               >
                 <Icon className="h-5 w-5" />

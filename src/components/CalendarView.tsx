@@ -95,25 +95,25 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-      <div className="rounded-3xl border border-[#EDE7E5] bg-white p-4 sm:p-6 lg:col-span-7">
+      <div className="rounded-3xl border border-[#F1E6E9] bg-white p-4 shadow-[0_2px_16px_-6px_rgba(120,65,85,0.06)] sm:p-6 lg:col-span-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={goPrevMonth}
               aria-label="เดือนก่อนหน้า"
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#EDE7E5] text-[#231B20] hover:bg-[#FAF8F7]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#F1E6E9] text-[#3A2933] hover:bg-[#FAF3F5]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <h2 className="min-w-[138px] text-center text-base font-bold text-[#231B20] tabular-nums">
+            <h2 className="min-w-[138px] text-center text-base font-bold text-[#3A2933] tabular-nums">
               {THAI_MONTHS[viewMonth]} {viewYear}
             </h2>
             <button
               type="button"
               onClick={goNextMonth}
               aria-label="เดือนถัดไป"
-              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#EDE7E5] text-[#231B20] hover:bg-[#FAF8F7]"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#F1E6E9] text-[#3A2933] hover:bg-[#FAF3F5]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -123,7 +123,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <button
               type="button"
               onClick={jumpToToday}
-              className="min-h-[40px] rounded-xl border border-[#EDE7E5] px-3 py-1.5 text-xs font-semibold text-[#6E5F66] hover:bg-[#FAF8F7] whitespace-nowrap shrink-0"
+              className="min-h-[40px] rounded-xl border border-[#F1E6E9] px-3 py-1.5 text-xs font-semibold text-[#7C6570] hover:bg-[#FAF3F5] whitespace-nowrap shrink-0"
             >
               วันนี้
             </button>
@@ -132,8 +132,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               onClick={() => onSetBulkEditMode(!isBulkEditMode)}
               className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 isBulkEditMode
-                  ? 'bg-[#231B20] text-white'
-                  : 'bg-[#FFF0F3] text-[#B91C47] hover:bg-[#FFE4EA]'
+                  ? 'bg-[#5F3F58] text-white'
+                  : 'bg-[#FFF1F4] text-[#A82A4B] hover:bg-[#FFE4EB]'
               }`}
             >
               {isBulkEditMode ? (
@@ -151,9 +151,15 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </div>
         </div>
 
+        {isBulkEditMode && (
+          <div className="mt-3 rounded-2xl bg-[#FFF4F6] px-4 py-2 text-xs font-medium text-[#A82A4B]">
+            แตะวันที่ในปฏิทินเพื่อเพิ่มหรือลบวันที่มีประจำเดือน
+          </div>
+        )}
+
         <div className="mt-5 grid grid-cols-7 gap-1 text-center">
           {THAI_WEEKDAYS_SHORT.map((w) => (
-            <div key={w} className="py-1.5 text-xs font-semibold text-[#6E5F66]">
+            <div key={w} className="py-1.5 text-xs font-semibold text-[#7C6570]">
               {w}
             </div>
           ))}
@@ -177,20 +183,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             const isSelected = !isBulkEditMode && cellKey === selectedDateKey;
 
             let cellStyle =
-              'bg-transparent text-[#231B20] hover:bg-[#FAF8F7] border border-transparent';
+              'bg-transparent text-[#3A2933] hover:bg-[#FAF3F5] border border-transparent';
 
             if (status === 'logged_period') {
               cellStyle =
-                'bg-[#E84A69] text-white font-bold border border-[#E84A69] hover:bg-[#D43558]';
+                'bg-[#E05A7A] text-white font-bold border border-[#E05A7A] hover:bg-[#CE4969]';
             } else if (status === 'predicted_period') {
               cellStyle =
-                'bg-[#FFF5F7] text-[#B91C47] border border-dashed border-[#E84A69]/65 font-semibold';
+                'bg-[#FFF5F7] text-[#A82A4B] border border-dashed border-[#E05A7A]/60 font-semibold';
             } else if (status === 'ovulation_day') {
               cellStyle =
-                'bg-[#0D7366] text-white font-bold border border-[#0D7366]';
+                'bg-[#2B8A7E] text-white font-bold border border-[#2B8A7E]';
             } else if (status === 'fertile_window') {
               cellStyle =
-                'bg-[#ECFDF8] text-[#0D7366] border border-[#9CE2D3] font-semibold';
+                'bg-[#EEFBF8] text-[#1A6D62] border border-[#BBE5DC] font-semibold';
             }
 
             return (
@@ -199,7 +205,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 type="button"
                 onClick={() => handleDayTap(cellKey)}
                 className={`relative flex min-h-[46px] flex-col items-center justify-center rounded-2xl text-sm transition-transform active:scale-95 tabular-nums ${cellStyle} ${
-                  isSelected ? 'ring-2 ring-[#231B20] ring-offset-2' : ''
+                  isSelected ? 'ring-2 ring-[#8A6588] ring-offset-2' : ''
                 }`}
               >
                 <span>{dayNumber}</span>
@@ -209,7 +215,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       className={`h-1 w-1 rounded-full ${
                         status === 'logged_period' || status === 'ovulation_day'
                           ? 'bg-white'
-                          : 'bg-[#231B20]'
+                          : 'bg-[#5F3F58]'
                       }`}
                     />
                   )}
@@ -218,7 +224,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       className={`h-1 w-2 rounded-full ${
                         status === 'logged_period' || status === 'ovulation_day'
                           ? 'bg-white/80'
-                          : 'bg-[#8B5E83]'
+                          : 'bg-[#8A6588]'
                       }`}
                     />
                   )}
@@ -228,51 +234,51 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           })}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#EFE8E7] pt-4 text-xs text-[#6E5F66]">
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#F2E8EB] pt-4 text-xs text-[#7C6570]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-[#E84A69]" />
+            <span className="h-3 w-3 rounded-full bg-[#E05A7A]" />
             ประจำเดือน
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full border border-dashed border-[#E84A69] bg-[#FFF5F7]" />
+            <span className="h-3 w-3 rounded-full border border-dashed border-[#E05A7A] bg-[#FFF5F7]" />
             คาดการณ์
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full border border-[#9CE2D3] bg-[#ECFDF8]" />
+            <span className="h-3 w-3 rounded-full border border-[#BBE5DC] bg-[#EEFBF8]" />
             ช่วงไข่ตก
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-full bg-[#0D7366]" />
+            <span className="h-3 w-3 rounded-full bg-[#2B8A7E]" />
             วันไข่ตก
           </span>
         </div>
       </div>
 
-      <div className="rounded-3xl border border-[#EDE7E5] bg-white p-5 lg:col-span-5">
+      <div className="rounded-3xl border border-[#F1E6E9] bg-white p-5 shadow-[0_2px_16px_-6px_rgba(120,65,85,0.06)] lg:col-span-5">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-base font-bold text-[#231B20] tabular-nums">
+          <h3 className="text-base font-bold text-[#3A2933] tabular-nums">
             {formatThaiDate(selectedDateKey, false)}
           </h3>
           <button
             type="button"
             onClick={() => onOpenLogSheet(selectedDateKey)}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-[#E84A69] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D43558] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl bg-[#E05A7A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#CE4969] whitespace-nowrap shrink-0"
           >
             <Plus className="h-4 w-4" />
             <span>บันทึกอาการ</span>
           </button>
         </div>
 
-        <div className="mt-4 rounded-2xl bg-[#FAF8F7] p-4">
+        <div className="mt-4 rounded-2xl bg-[#FAF3F5] p-4">
           <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="text-[#6E5F66]">สถานะ</span>
+            <span className="text-[#7C6570]">สถานะ</span>
             <span
               className={`font-bold ${
                 selectedStatus === 'logged_period' || selectedStatus === 'predicted_period'
-                  ? 'text-[#B91C47]'
+                  ? 'text-[#A82A4B]'
                   : selectedStatus === 'ovulation_day' || selectedStatus === 'fertile_window'
-                    ? 'text-[#0D7366]'
-                    : 'text-[#231B20]'
+                    ? 'text-[#1A6D62]'
+                    : 'text-[#3A2933]'
               }`}
             >
               {selectedStatus === 'logged_period'
@@ -292,8 +298,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             onClick={() => onTogglePeriodDay(selectedDateKey)}
             className={`mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border text-xs font-semibold transition-colors ${
               selectedStatus === 'logged_period'
-                ? 'border-[#E84A69] bg-[#FFF0F3] text-[#B91C47]'
-                : 'border-[#E6DCD9] bg-white text-[#231B20] hover:bg-[#F5F0EE]'
+                ? 'border-[#E05A7A] bg-[#FFF1F4] text-[#A82A4B]'
+                : 'border-[#EFE2E6] bg-white text-[#3A2933] hover:bg-[#FAF3F5]'
             }`}
           >
             <Droplets className="h-3.5 w-3.5" />
@@ -303,41 +309,41 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </button>
         </div>
 
-        <div className="mt-4 border-t border-[#EFE8E7] pt-4">
+        <div className="mt-4 border-t border-[#F2E8EB] pt-4">
           {selectedLog ? (
-            <div className="space-y-2 text-xs text-[#231B20]">
+            <div className="space-y-2 text-xs text-[#3A2933]">
               {selectedLog.symptoms.length > 0 && (
                 <div>
-                  <span className="font-semibold text-[#6E5F66]">อาการ: </span>
+                  <span className="font-semibold text-[#7C6570]">อาการ: </span>
                   {selectedLog.symptoms.join(' · ')}
                 </div>
               )}
               {selectedLog.moods.length > 0 && (
                 <div>
-                  <span className="font-semibold text-[#6E5F66]">อารมณ์: </span>
+                  <span className="font-semibold text-[#7C6570]">อารมณ์: </span>
                   {selectedLog.moods.join(' · ')}
                 </div>
               )}
               {selectedLog.discharge && (
                 <div>
-                  <span className="font-semibold text-[#6E5F66]">ตกขาว: </span>
+                  <span className="font-semibold text-[#7C6570]">ตกขาว: </span>
                   {selectedLog.discharge}
                 </div>
               )}
               {selectedLog.waterGlasses && (
                 <div className="tabular-nums">
-                  <span className="font-semibold text-[#6E5F66]">ดื่มน้ำ: </span>
+                  <span className="font-semibold text-[#7C6570]">ดื่มน้ำ: </span>
                   {selectedLog.waterGlasses} แก้ว
                 </div>
               )}
               {selectedLog.notes && (
-                <div className="rounded-xl bg-[#FAF8F7] p-3 text-[#6E5F66]">
+                <div className="rounded-xl bg-[#FAF3F5] p-3 text-[#7C6570]">
                   {selectedLog.notes}
                 </div>
               )}
             </div>
           ) : (
-            <span className="text-xs text-[#6E5F66]">ยังไม่มีบันทึกอาการ</span>
+            <span className="text-xs text-[#7C6570]">ยังไม่มีบันทึกอาการ</span>
           )}
         </div>
       </div>

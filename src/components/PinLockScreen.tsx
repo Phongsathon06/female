@@ -32,12 +32,12 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FAF8F7] px-6">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF0F3] text-[#E84A69]">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FDF9FA] px-6">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF1F4] text-[#E05A7A]">
         <Lock className="h-6 w-6" />
       </div>
-      <h1 className="mt-4 text-lg font-bold text-[#231B20]">ใส่รหัส PIN</h1>
-      <p className="mt-1 text-xs text-[#6E5F66]">
+      <h1 className="mt-4 text-lg font-bold text-[#3A2933]">ใส่รหัส PIN</h1>
+      <p className="mt-1 text-xs text-[#7C6570]">
         {error ? 'รหัสไม่ถูกต้อง' : 'รหัส 4 หลัก'}
       </p>
 
@@ -48,9 +48,9 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
             className={`h-3.5 w-3.5 rounded-full transition-colors ${
               idx < entered.length
                 ? error
-                  ? 'bg-[#B91C47]'
-                  : 'bg-[#E84A69]'
-                : 'bg-[#DFD6D4]'
+                  ? 'bg-[#A82A4B]'
+                  : 'bg-[#E05A7A]'
+                : 'bg-[#E9DCE1]'
             }`}
           />
         ))}
@@ -62,7 +62,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
             key={digit}
             type="button"
             onClick={() => handleDigit(digit)}
-            className="flex h-16 items-center justify-center rounded-2xl border border-[#EDE7E5] bg-white text-xl font-bold text-[#231B20] active:bg-[#F5F0EE] tabular-nums"
+            className="flex h-16 items-center justify-center rounded-2xl border border-[#F1E6E9] bg-white text-xl font-bold text-[#3A2933] shadow-2xs active:bg-[#FAF3F5] tabular-nums"
           >
             {digit}
           </button>
@@ -71,7 +71,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
         <button
           type="button"
           onClick={() => handleDigit('0')}
-          className="flex h-16 items-center justify-center rounded-2xl border border-[#EDE7E5] bg-white text-xl font-bold text-[#231B20] active:bg-[#F5F0EE] tabular-nums"
+          className="flex h-16 items-center justify-center rounded-2xl border border-[#F1E6E9] bg-white text-xl font-bold text-[#3A2933] shadow-2xs active:bg-[#FAF3F5] tabular-nums"
         >
           0
         </button>
@@ -82,7 +82,7 @@ export const PinLockScreen: React.FC<PinLockScreenProps> = ({
             setError(false);
           }}
           aria-label="ลบตัวเลข"
-          className="flex h-16 items-center justify-center rounded-2xl text-[#6E5F66] active:bg-[#F2ECEA]"
+          className="flex h-16 items-center justify-center rounded-2xl text-[#7C6570] active:bg-[#FAF3F5]"
         >
           <Delete className="h-5 w-5" />
         </button>
