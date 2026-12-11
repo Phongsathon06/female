@@ -167,7 +167,7 @@ export const InsightsSettingsView: React.FC<InsightsSettingsViewProps> = ({
         )}
 
         <div className="rounded-3xl border border-[#EDE7E5] bg-white p-5 sm:p-6">
-          <h2 className="text-base font-bold text-[#231B20]">ติดตั้งแอพ &amp; Play Store</h2>
+          <h2 className="text-base font-bold text-[#231B20]">ติดตั้งลงมือถือ (iPhone / Android)</h2>
 
           <div className="mt-4 space-y-3">
             <PWAInstallButton variant="primary" />
