@@ -32,6 +32,30 @@ interface CheckinData {
   quickReplies: string[];
 }
 
+const API_BASE = ((import.meta as { env?: Record<string, string> }).env?.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
+function apiEndpoint(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
+async function readJsonSafe(res: Response): Promise<Record<string, unknown>> {
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    return {};
+  }
+  return res.json().catch(() => ({}));
+}
+
+function getFriendlyApiError(res: Response, fallbackMsg: string, serverMsg?: unknown): string {
+  if (typeof serverMsg === 'string' && serverMsg.trim()) {
+    return serverMsg;
+  }
+  if (res.status === 404 || res.status === 405) {
+    return 'หน้านี้รันบนเว็บสถิต (ไม่มีเซิร์ฟเวอร์ AI) — ปฏิทินและบันทึกอาการใช้ได้ปกติ หากต้องการใช้ AI ให้เปิดผ่านเซิร์ฟเวอร์ Node/Cloud Run';
+  }
+  return fallbackMsg;
+}
+
 const STARTER_QUESTIONS = [
   'รอบเดือนสม่ำเสมอไหม?',
   'ช่วงนี้โอกาสตั้งครรภ์เท่าไหร่?',
@@ -66,17 +90,17 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
     setAnalysisError(null);
     try {
       const cycleSummary = buildAISummaryPayload(overview, logs);
-      const res = await fetch('/api/ai/analyze', {
+      const res = await fetch(apiEndpoint('/api/ai/analyze'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ cycleSummary }),
       });
-      const data = await res.json();
+      const data = await readJsonSafe(res);
       if (!res.ok) {
-        throw new Error(data.error || 'วิเคราะห์ไม่สำเร็จ');
+        throw new Error(getFriendlyApiError(res, 'วิเคราะห์ไม่สำเร็จ', data.error));
       }
       onUpdateAnalysis({
-        ...data.analysis,
+        ...(data.analysis as AIAnalysisResult),
         generatedAt: new Date().toISOString(),
       });
     } catch (err) {
@@ -91,16 +115,16 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
     setChatError(null);
     try {
       const cycleSummary = buildAISummaryPayload(overview, logs);
-      const res = await fetch('/api/ai/checkin', {
+      const res = await fetch(apiEndpoint('/api/ai/checkin'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ cycleSummary }),
       });
-      const data = await res.json();
+      const data = await readJsonSafe(res);
       if (!res.ok) {
-        throw new Error(data.error || 'สร้างคำถามไม่สำเร็จ');
+        throw new Error(getFriendlyApiError(res, 'สร้างคำถามไม่สำเร็จ', data.error));
       }
-      setCheckin(data.checkin);
+      setCheckin(data.checkin as CheckinData);
     } catch (err) {
       setChatError(err instanceof Error ? err.message : 'เชื่อมต่อ Gemini AI ไม่ได้');
     } finally {
@@ -126,7 +150,7 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
 
     try {
       const cycleSummary = buildAISummaryPayload(overview, logs);
-      const res = await fetch('/api/ai/chat-stream', {
+      const res = await fetch(apiEndpoint('/api/ai/chat-stream'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -140,8 +164,8 @@ export const AICompanionView: React.FC<AICompanionViewProps> = ({
       });
 
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || 'เชื่อมต่อ Gemini AI ไม่ได้');
+        const errData = await readJsonSafe(res);
+        throw new Error(getFriendlyApiError(res, 'เชื่อมต่อ Gemini AI ไม่ได้', errData.error));
       }
 
       if (!res.body) {
