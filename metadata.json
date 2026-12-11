@@ -1,0 +1,6 @@
+{
+  "name": "LunaFlow",
+  "description": "ปฏิทินติดตามรอบเดือนและสุขภาพผู้หญิงสไตล์ Flo เก็บข้อมูลส่วนตัวลงเครื่อง 100% พร้อมผู้ช่วย AI วิเคราะห์อาการและติดตั้งลงมือถือ/Play Store ได้",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2637F" />
+      <stop offset="100%" stop-color="#D43558" />
+    </linearGradient>
+    <linearGradient id="petalGrad" x1="256" y1="120" x2="256" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFE6EC" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bgGrad)" />
+  <circle cx="256" cy="256" r="154" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="18" />
+  <path
+    d="M256 122C256 122 346 216 346 284C346 333.706 305.706 374 256 374C206.294 374 166 333.706 166 284C166 216 256 122 256 122Z"
+    fill="url(#petalGrad)"
+  />
+  <path
+    d="M294 268C294 294.51 272.51 316 246 316C235.15 316 225.14 312.4 217.1 306.33C224.22 321.5 239.63 332 257.5 332C282.08 332 302 312.08 302 287.5C302 277.6 298.76 268.45 293.3 261.07C293.76 263.31 294 265.63 294 268Z"
+    fill="#E84A69"
+    fill-opacity="0.3"
+  />
+</svg>
